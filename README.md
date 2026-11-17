@@ -56,13 +56,10 @@ systemctl --user enable --now vicinae.service
 | ------ | ------------ |
 | `sweep` | Frees disk space: caches, logs, old trash; optional project build output. `sweep --dry-run` previews |
 | `random-wall` | Sets a random wallpaper (Hyprland, GNOME, Cinnamon, XFCE, sway) |
-| `update-*` | Per-tool updaters called by topgrade; each one works standalone |
 
-`update` is a shell alias for `topgrade` (mybash). `SUPER+P` toggles the
-laptop panel through `hypr/scripts/display`.
-
-Every script detects what is installed and skips the rest, so they behave the
-same on another distro or desktop. Behaviour can be overridden by environment:
+`update` is a shell alias for `topgrade`, which auto-detects everything
+(system packages, flatpak, firmware, runtimes and tool updaters). `SUPER+P`
+toggles the laptop panel through `hypr/scripts/display`.
 
 | Variable | Used by | Controls | Default |
 | -------- | ------- | -------- | ------- |
