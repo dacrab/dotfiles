@@ -1,16 +1,15 @@
 # GitHub credentials via gh CLI
 [credential "https://github.com"]
-	helper = 
+	helper =
 	helper = !/usr/bin/env gh auth git-credential
 [credential "https://gist.github.com"]
-	helper = 
+	helper =
 	helper = !/usr/bin/env gh auth git-credential
+# Override identity with GIT_AUTHOR_NAME/EMAIL and GIT_COMMITTER_*.
 [user]
 	email = vaggeliskavouras6@gmail.com
 	name = dacrab
-# Used by `update` (topgrade): plain `git pull` rebases and stashes local
-# changes. Keeping this in git config (rather than topgrade's `arguments`)
-# means topgrade's fallback `git fetch` for branchless feature branches works.
+# Rebase/autostash live here, not in topgrade's arguments, so its fallback fetch works.
 [pull]
 	rebase = true
 [rebase]

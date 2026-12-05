@@ -11,10 +11,11 @@ Detects what is installed and cleans only that, skipping the rest.
 
 Usage: sweep [-n|--dry-run] [-h|--help]
 
-Env overrides (see dotfiles/README.md "Helper scripts"):
+Env overrides (see dotfiles/README.md "Portability"):
   SWEEP_TRASH_DAYS      purge trash older than N days (default 7, 0 disables)
   SWEEP_JOURNAL_AGE     journalctl --vacuum-time value (default 3d)
   SWEEP_COREDUMP_DAYS   delete coredumps older than N days (default 7)
+  SWEEP_COREDUMP_DIR    coredump directory (default /var/lib/systemd/coredump)
   SWEEP_CONTAINERS      1 = prune docker/podman (default off)
   SWEEP_FLATPAK_UNUSED  1 = flatpak uninstall --unused (default 1, 0 disables)
   SWEEP_PROJECTS        colon-separated roots to scan for build artifacts
@@ -39,6 +40,7 @@ esac
 TRASH_DAYS="${SWEEP_TRASH_DAYS:-7}"
 JOURNAL_AGE="${SWEEP_JOURNAL_AGE:-3d}"
 COREDUMP_DAYS="${SWEEP_COREDUMP_DAYS:-7}"
+COREDUMP_DIR="${SWEEP_COREDUMP_DIR:-/var/lib/systemd/coredump}"
 CONTAINERS="${SWEEP_CONTAINERS:-0}"
 FLATPAK_UNUSED="${SWEEP_FLATPAK_UNUSED:-1}"
 PROJECTS="${SWEEP_PROJECTS:-}"
@@ -139,8 +141,8 @@ clean_stale_snaps() {
 clean_logs() {
   section "system logs and crash dumps"
   has journalctl && as_root journalctl --vacuum-time="$JOURNAL_AGE"
-  [[ -d /var/lib/systemd/coredump ]] \
-    && as_root find /var/lib/systemd/coredump -maxdepth 1 -type f -mtime +"$COREDUMP_DAYS" -delete
+  [[ -d "$COREDUMP_DIR" ]] \
+    && as_root find "$COREDUMP_DIR" -maxdepth 1 -type f -mtime +"$COREDUMP_DAYS" -delete
 }
 
 # Used only when trash-cli is absent (gio has no age filter).

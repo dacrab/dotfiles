@@ -57,5 +57,10 @@ systemctl --user restart gvfs-metadata.service
 ./build.sh            # downloads and builds gvfs 1.60.3 under ~/.cache, then reinstalls
 ```
 
+`GVFS_VERSION` and `GVFS_PREFIX` override the version and install prefix. The
+wrapper accepts `GVFS_METADATA_PATCHED` and `GVFSD_METADATA` if your layout
+differs, and otherwise finds the system daemon on PATH or in the usual
+`/usr/lib[64]`/`/usr/libexec` locations.
+
 When Fedora ships a gvfs with the upstream fix (or gvfs is upgraded), remove
 the override as shown above and delete this directory.

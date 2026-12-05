@@ -1,15 +1,13 @@
 # ashell — bar + notification daemon (Hyprland), monochrome, Nordwand Mono.
-# workspaces left · clock centred · media, input language, tray and system
-# glyphs right · notifications at the edge.
 
-# ── General ───────────────────────────────────────────────────────────────────
-
-outputs = { Targets = ["HDMI-A-1"] }  # external monitor only, never on eDP-1
+# General
+# Set to your output; remove the key to show on all monitors.
+outputs = { Targets = ["HDMI-A-1"] }
 layer = "Top"
 position = "Top"
-region = "en-GB"                      # metric units, 24h dates
+region = "en-GB"  # change to your locale
 
-# ── Behaviour ──────────────────────────────────────────────────────────────────
+# Behaviour
 
 [osd]
 enabled = true
@@ -19,7 +17,7 @@ timeout = 1500
 # Hyprland fades the surface; ashell only animates its own content.
 enabled = true
 
-# ── Modules ────────────────────────────────────────────────────────────────────
+# Modules
 # No SystemInfo: CPU/RAM/temperature are deliberately not shown.
 
 [modules]
@@ -30,17 +28,15 @@ right = [["MediaPlayer", "KeyboardLayout", "Tray", "Settings"], "Notifications"]
 [workspaces]
 visibility_mode = "All"
 group_by_monitor = false
-indicator_format = "Name"        # numbers only, no app icons
+indicator_format = "Name"
 
 [tempo]
-clock_format = "%H:%M  %a %d %b"  # "20:41  Wed 28 Oct"
+clock_format = "%H:%M  %a %d %b"
 
 [keyboard_layout]
-# Click the label to cycle the layout.
 labels = { "English (US)" = "EN", "Greek" = "GR" }
 
 [media_player]
-# Icon only: no visualiser beside it or in the menu.
 indicator_format = "Icon"
 
 [settings]
@@ -72,31 +68,31 @@ toast_position = "TopRight"
 toast_timeout = 5000
 toast_limit = 5
 
-# ── Appearance ────────────────────────────────────────────────────────────────
+# Appearance
 # One grey, no accent: state reads as brightness rather than hue.
 
 [appearance]
 font_name = "Nordwand Mono"
 scale_factor = 1.0               # never shrink: fractional scales pixelate the bar
 blur = "never"                   # blur breaks this Hyprland build
-text_color = "#c9c9c9"           # nothing is pure white
+text_color = "#c9c9c9"
 warning_color = "#c9c9c9"        # mono: warnings are just brighter
 danger_color = "#ececec"         # strongest light, for something wrong
 success_color = "#c9c9c9"
-workspace_colors = ["#c9c9c9"]   # active workspace reads by brightness
+workspace_colors = ["#c9c9c9"]
 
 [appearance.primary_color]
 base = "#c9c9c9"
 text = "#1c1c1c"
 
 [appearance.background_color]
-base = "#1c1c1c"                 # neutral graphite
-weak = "#262626"                 # menus, cards
-strong = "#333333"               # borders, pressed states
+base = "#1c1c1c"
+weak = "#262626"
+strong = "#333333"
 text = "#c9c9c9"
 
 [appearance.bar]
-surface = "solid"                # one flat strip
+surface = "solid"
 padding = ["xxs", "sm"]
 
 [appearance.opacity]
@@ -106,4 +102,4 @@ menu = 0.97
 notifications = 0.95
 
 [appearance.menu]
-backdrop = 0.0                   # no dimming behind menus
+backdrop = 0.0

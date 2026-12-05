@@ -24,7 +24,7 @@ hl.config({
     dim_inactive = true,
     dim_strength = 0.1,
 
-    -- Tuned down for the Vega 3 iGPU: one blur pass, smaller kernel, no noise.
+    -- One blur pass for the Vega 3 iGPU.
     blur = {
       enabled = true,
       size = 3,
@@ -33,7 +33,7 @@ hl.config({
       noise = 0,
     },
 
-    -- Cheaper than 12/3; the shadow competes with window animation for frames.
+    -- Cheaper than 12/3; shadow competes with window animation.
     shadow = {
       enabled = true,
       range = 8,
@@ -47,8 +47,7 @@ hl.config({
   },
 })
 
--- Times are deciseconds. Unset leaves fall back to `default` (0, 0.75, 0.15, 1).
--- This panel is 74.97Hz, so anything above ~3ds visibly steps.
+-- Times are deciseconds; unset values fall back to the 8ds default.
 hl.curve("smooth", { type = "bezier", points = { { 0.2, 0.0 }, { 0.0, 1.0 } } })
 hl.curve("soft", { type = "bezier", points = { { 0.4, 0.0 }, { 0.2, 1.0 } } })
 
@@ -56,25 +55,23 @@ hl.animation({ leaf = "windowsIn", enabled = true, speed = 3, bezier = "smooth",
 hl.animation({ leaf = "windowsOut", enabled = true, speed = 2.5, bezier = "smooth", style = "popin 92%" })
 hl.animation({ leaf = "windowsMove", enabled = true, speed = 3, bezier = "smooth" })
 
--- Fades in lockstep at 250ms so open/close/switch read as one motion.
+-- Open/close/switch fade together as one motion.
 hl.animation({ leaf = "fadeIn", enabled = true, speed = 2.5, bezier = "soft" })
 hl.animation({ leaf = "fadeOut", enabled = true, speed = 2.5, bezier = "soft" })
 hl.animation({ leaf = "fadeSwitch", enabled = true, speed = 2.5, bezier = "soft" })
 hl.animation({ leaf = "fadeDim", enabled = true, speed = 3, bezier = "soft" })
 
--- Popups are alpha-only; unset they inherit `global` (8ds = 800ms), which lags.
+-- Unset popups inherit the 8ds global fade, which lags.
 hl.animation({ leaf = "fadePopups", enabled = true, speed = 2, bezier = "soft" })
 
 hl.animation({ leaf = "workspaces", enabled = true, speed = 3, bezier = "smooth", style = "slidefade 12%" })
 hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 3, bezier = "smooth", style = "slidefadevert -12%" })
 
--- Must not lag behind fadeSwitch, or focus looks half-updated.
+-- Border must not lag behind fadeSwitch.
 hl.animation({ leaf = "border", enabled = true, speed = 2, bezier = "soft" })
 
--- Fade only: ashell animates its own content, so scaling the surface too made
--- the two animations fight.
+-- Fade only: ashell animates its own content.
 hl.animation({ leaf = "layers", enabled = true, speed = 2, bezier = "soft", style = "fade" })
 
--- Separate from `layers` and unset by default; it would inherit the 3ds fade
--- branch and make ashell surfaces settle twice.
+-- Unset, it inherits 3ds and ashell surfaces settle twice.
 hl.animation({ leaf = "fadeLayers", enabled = true, speed = 1, bezier = "linear" })

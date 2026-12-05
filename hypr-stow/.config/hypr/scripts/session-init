@@ -4,8 +4,10 @@ set -uo pipefail
 
 has() { command -v "$1" >/dev/null 2>&1; }
 
+KEYRING_COMPONENTS="${KEYRING_COMPONENTS:-secrets,ssh}"
+
 has gnome-keyring-daemon && {
-  gnome-keyring-daemon --start --components=secrets,ssh >/dev/null 2>&1
+  gnome-keyring-daemon --start --components="$KEYRING_COMPONENTS" >/dev/null 2>&1
   SSH_AUTH_SOCK="${XDG_RUNTIME_DIR:-/run/user/$UID}/keyring/ssh"
   # Hyprland-launched apps don't inherit this environment; push it explicitly.
   has hyprctl && hyprctl eval "hl.env(\"SSH_AUTH_SOCK\", \"$SSH_AUTH_SOCK\")" >/dev/null 2>&1
@@ -18,9 +20,6 @@ elif has polkit-gnome-authentication-agent-1 &&
   ! pgrep -f polkit-gnome-authentication-agent-1 >/dev/null; then
   polkit-gnome-authentication-agent-1 >/dev/null 2>&1 &
 fi
-
-has dbus-update-activation-environment &&
-  dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
 
 # Portals are D-Bus-activated on first use; nothing to start manually.
 has dbus-update-activation-environment &&

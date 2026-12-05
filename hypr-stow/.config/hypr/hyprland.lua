@@ -6,25 +6,29 @@ require("configs/keybindings")
 require("configs/look_and_feel")
 require("configs/window_rules")
 
--- Monitors (hardware-specific)
---
--- HDMI-A-1: Philips PHL 271V8, 27". Native max is 1920x1080@74.97.
--- Primary output, pinned at the origin.
+-- Monitors: hardware-specific values are env-overridable.
+local main_output = os.getenv("HYPR_MONITOR_MAIN") or "HDMI-A-1"
+local main_mode = os.getenv("HYPR_MONITOR_MAIN_MODE") or "1920x1080@74.97"
+local main_scale = tonumber(os.getenv("HYPR_MONITOR_MAIN_SCALE")) or 1
+local internal_output = os.getenv("HYPR_MONITOR_INTERNAL") or "eDP-1"
+local internal_mode = os.getenv("HYPR_MONITOR_INTERNAL_MODE") or "1920x1080@60"
+local internal_pos = os.getenv("HYPR_MONITOR_INTERNAL_POSITION") or "1920x0"
+local internal_scale = tonumber(os.getenv("HYPR_MONITOR_INTERNAL_SCALE")) or 1.5
+
+-- Primary output at the origin.
 hl.monitor({
-  output = os.getenv("HYPR_MONITOR_MAIN") or "HDMI-A-1",
-  mode = "1920x1080@74.97",
+  output = main_output,
+  mode = main_mode,
   position = "0x0",
-  scale = 1,
+  scale = main_scale,
 })
 
--- eDP-1: BOE 0x08E7 laptop panel. Max is 1920x1080@60 (60Hz is its ceiling),
--- scaled to 1.5 for HiDPI since the panel is only ~15". Disabled by default;
--- toggle with SUPER+P, which re-applies this same mode/position/scale.
+-- Laptop panel: disabled by default, toggle with SUPER+P.
 hl.monitor({
-  output = os.getenv("HYPR_MONITOR_INTERNAL") or "eDP-1",
-  mode = "1920x1080@60",
-  position = "1920x0",
-  scale = 1.5,
+  output = internal_output,
+  mode = internal_mode,
+  position = internal_pos,
+  scale = internal_scale,
   disabled = true,
 })
 

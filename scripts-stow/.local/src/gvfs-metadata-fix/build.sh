@@ -3,9 +3,9 @@
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
-version=1.60.3
+version="${GVFS_VERSION:-1.60.3}"
 url="https://download.gnome.org/sources/gvfs/${version%.*}/gvfs-${version}.tar.xz"
-prefix="$HOME/.local/opt/gvfs-metadata-patched"
+prefix="${GVFS_PREFIX:-$HOME/.local/opt/gvfs-metadata-patched}"
 # Build outside the dotfiles tree, which is version controlled.
 src="${XDG_CACHE_HOME:-$HOME/.cache}/gvfs-metadata-fix"
 
@@ -42,8 +42,10 @@ ninja -C _build install
 # The metadata daemon is all we run from this prefix; drop the core daemon,
 # the backends and the data files that `ninja install` also produces.
 find "$prefix/libexec" -mindepth 1 ! -name gvfsd-metadata -delete
-find "$prefix/lib64/gvfs" -mindepth 1 ! -name libgvfscommon.so -delete
-rm -rf "${prefix:?}/share" "${prefix:?}/lib64/gio" "${prefix:?}/bin"
+for dir in "$prefix"/lib*/gvfs; do
+  [ -d "$dir" ] && find "$dir" -mindepth 1 ! -name libgvfscommon.so -delete
+done
+rm -rf "${prefix:?}/share" "${prefix:?}"/lib*/gio "${prefix:?}/bin"
 
 echo
 echo "Installed to $prefix"

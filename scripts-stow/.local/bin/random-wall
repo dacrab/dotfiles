@@ -5,7 +5,7 @@ set -uo pipefail
 usage() {
   cat <<'EOF'
 Usage: random-wall [--autostart] [--keep] [<dir>]
-  no args      pick from $WALLPAPER_DIR/nord
+  no args      pick from $WALLPAPER_DIR/$WALL_SUBDIR (default nord)
   <dir>        path, or a name under $WALLPAPER_DIR
   --autostart  login mode: exit quietly when Hyprland is already running this
   --keep       re-apply the wallpaper used last time instead of picking a new
@@ -41,10 +41,11 @@ if [[ "$AUTO" == 1 ]] && pgrep -x Hyprland &>/dev/null; then
 fi
 
 BASE="${WALLPAPER_DIR:-$HOME/Pictures/wallpapers}"
+WALL_SUBDIR="${WALL_SUBDIR:-nord}"
 WALL_EXT="${WALL_EXT:-jpg jpeg png webp}"
 STATE="${XDG_STATE_HOME:-$HOME/.local/state}/random-wall"
 
-wall_dir=${1:-nord}
+wall_dir=${1:-$WALL_SUBDIR}
 [[ "$wall_dir" == */* ]] || wall_dir="$BASE/$wall_dir"
 DIR=$(realpath -e -- "$wall_dir" 2>/dev/null) || {
   echo "no wallpapers dir: $wall_dir" >&2

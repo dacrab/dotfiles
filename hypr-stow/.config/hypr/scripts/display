@@ -3,6 +3,7 @@
 set -uo pipefail
 
 BUILTIN="${BUILTIN_PREFIX:-eDP-}"
+BUILTIN_SCALE="${BUILTIN_SCALE:-${HYPR_MONITOR_INTERNAL_SCALE:-1.5}}"
 
 usage() {
   printf 'usage: %s {toggle|enable|disable} [monitor]\n' "$0" >&2
@@ -60,7 +61,7 @@ else
 
   # HiDPI default for the built-in panel, 1:1 for anything else.
   DEFAULT_SCALE=1
-  [[ "$MONITOR" == "$BUILTIN"* ]] && DEFAULT_SCALE=1.5
+  [[ "$MONITOR" == "$BUILTIN"* ]] && DEFAULT_SCALE=$BUILTIN_SCALE
   SCALE=${DISPLAY_SCALE:-$DEFAULT_SCALE}
 
   # Placed right of every other enabled output so it never overlaps.
