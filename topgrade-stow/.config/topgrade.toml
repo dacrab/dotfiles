@@ -1,6 +1,4 @@
-# topgrade.toml - update everything in one run, no prompts.
-# Steps are auto-detected: system packages, flatpak, firmware, runtimes and
-# tool updaters (bun, spicetify, Gear Lever, ...). No manual overrides.
+# Update everything in one run; topgrade auto-detects the steps.
 
 [misc]
 assume_yes = true
@@ -8,17 +6,20 @@ ask_retry = false
 pre_sudo = true
 notify_end = "on_failure"
 cleanup = true
-# hyprpm: source builds need -devel packages we don't keep.
-disable = ["hyprpm"]
+# hyprpm needs -devel packages we don't keep; bun_globals replaces bun_packages
+# and crosses majors (`bun -g update` only moves within semver ranges).
+disable = ["hyprpm", "bun_packages"]
 
-# Pull git repos matching ~/Documents/GitHub/*/ (topgrade skips non-repos).
+[commands]
+bun_globals = "bun update -g --latest"
+
 [git]
+# Point at your dev tree (~ is expanded by topgrade).
 repos = ["~/Documents/GitHub/*/"]
-# Feature branches have no upstream, so `git pull` would fail the whole step;
-# fetch the remote's default branch instead.
+# Feature branches have no upstream; fetch the default branch instead.
 fallback_to_fetch_default = true
-# No `arguments = "--rebase --autostash"`: topgrade also passes them to the
-# fallback fetch, which rejects --rebase. ~/.gitconfig sets both instead.
+# Rebase/autostash live in ~/.gitconfig: topgrade passes `arguments` to the
+# fallback fetch too, which rejects --rebase.
 
 [linux]
 dnf_arguments = "--refresh"
