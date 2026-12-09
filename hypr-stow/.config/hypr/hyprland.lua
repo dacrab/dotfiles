@@ -46,5 +46,6 @@ hl.on("hyprland.start", function()
   autostart(os.getenv("HOME") .. "/.local/bin/random-wall")
   -- vicinae is started by vicinae.service (systemd user unit), not here:
   -- launching it twice registered a duplicate tray icon.
-  autostart("ashell")
+  -- user-local build: ~/.local/bin is not on Hyprland's PATH
+  autostart(os.getenv("HOME") .. "/.local/bin/ashell")
 end)
