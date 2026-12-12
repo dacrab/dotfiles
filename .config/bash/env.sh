@@ -36,7 +36,9 @@ done
 [[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
 [[ -f "$HOME/.atuin/bin/env" ]] && . "$HOME/.atuin/bin/env"
 
-export DOTFILES_DIR="${DOTFILES_DIR:-$HOME/dotfiles}"
-export DEV_DIR="${DEV_DIR:-$HOME/Documents/GitHub}"
-export STRIPE_CONFIG_DIR="${STRIPE_CONFIG_DIR:-$HOME/.config/stripe}"
-export STRIPE_DIR="${STRIPE_DIR:-$HOME/.stripe}"
+# /tmp is a small RAM-backed tmpfs (2.9G); large cargo builds there fill it
+# and produce truncated bitcode ("failed to parse bitcode for LTO module:
+# Invalid store record"). Keep temp dirs on disk instead.
+export TMPDIR="${TMPDIR:-$HOME/.cache/tmp}"
+[[ -d "$TMPDIR" ]] || mkdir -p "$TMPDIR" 2>/dev/null
+

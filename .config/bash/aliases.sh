@@ -8,8 +8,8 @@ alias ...='cd ../..'
 alias ....='cd ../../..'
 alias c='clear'
 alias reload='source ~/.bashrc'
-alias dot='cd "$DOTFILES_DIR"'
-alias dev='cd "$DEV_DIR"'
+alias dot='cd "$HOME/dotfiles"'
+alias dev='cd "$HOME/Documents/GitHub"'
 
 # File safety
 alias cp='cp -i'
@@ -50,4 +50,4 @@ has opencode && alias ai='opencode --auto'
 has adb && alias adbsh='adb shell'
 
 # Misc
-has docker && alias stripe='docker run --rm -it -v "$STRIPE_CONFIG_DIR:/root/.config/stripe" -v "$STRIPE_DIR:/root/.stripe" stripe/stripe-cli:latest'
+has docker && alias stripe='docker run --rm -it -v "$HOME/.config/stripe:/root/.config/stripe" -v "$HOME/.stripe:/root/.stripe" stripe/stripe-cli:latest'
