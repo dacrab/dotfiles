@@ -22,7 +22,12 @@ fallback_to_fetch_default = true
 # fallback fetch too, which rejects --rebase.
 
 [linux]
-dnf_arguments = "--refresh"
+# Qt 6.12 broke the private API: quickshell (lionheartp COPR) and vicinae
+# (Terra) are still built against Qt_6.11_PRIVATE_API, and layer-shell-qt /
+# gstreamer1-plugins-good(-qt6) updates already require Qt_6.12. Hold those
+# until COPR/Terra ship rebuilds, then remove the excludes.
+# Check with: dnf upgrade --assumeno   (no excludes)
+dnf_arguments = "--refresh --exclude=qt6-* --exclude=layer-shell-qt --exclude=gstreamer1-plugins-good*"
 
 [flatpak]
 use_sudo = true
