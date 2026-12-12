@@ -9,14 +9,12 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          submodules: recursive
+      - uses: actions/checkout@v5
 
-      - name: Install shellcheck and stow
+      - name: Install check tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y shellcheck stow
+          sudo apt-get install -y shellcheck stow lua5.4
 
       - name: Shellcheck
         run: |
@@ -26,6 +24,24 @@ jobs:
             hypr-stow/.config/hypr/scripts/* \
             mybash/.bash_profile mybash/.bashrc mybash/.profile \
             mybash/.config/bash/*.sh
+
+      - name: Lua syntax
+        run: |
+          luac5.4 -p \
+            hypr-stow/.config/hypr/hyprland.lua \
+            hypr-stow/.config/hypr/configs/*.lua
+
+      - name: TOML parse
+        run: |
+          python3 - <<'PYEOF'
+          import subprocess, tomllib
+          files = subprocess.run(
+              ["find", ".", "-path", "./.git", "-prune", "-o", "-name", "*.toml", "-print"],
+              capture_output=True, text=True, check=True).stdout.split()
+          for f in files:
+            tomllib.load(open(f, "rb"))
+          print(f"{len(files)} toml files ok")
+          PYEOF
 
       - name: Stow simulation
         run: |

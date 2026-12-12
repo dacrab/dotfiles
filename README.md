@@ -21,17 +21,14 @@ My Linux desktop, managed with [Stow](https://www.gnu.org/software/stow/).
 | `pi-stow` | Pi (oh-my-pi) config; credentials and runtime state stay outside the repo |
 | `topgrade-stow` | One-command system updater |
 | `scripts-stow` | Helper scripts (see below) |
-| `mybash` | Shell setup + prompt (git submodule) |
+| `mybash` | Shell setup + prompt |
 
 ## Install
 
 ```bash
-git clone --recursive https://github.com/dacrab/dotfiles.git ~/dotfiles
+git clone https://github.com/dacrab/dotfiles.git ~/dotfiles
 cd ~/dotfiles
-stow mybash git-stow gh-stow scripts-stow ghostty-stow fastfetch-stow \
-     atuin-stow gtk-stow fontconfig-stow mimeapps-stow zed-stow yazi-stow \
-     topgrade-stow opencode-stow pi-stow
-stow hypr-stow ashell-stow vicinae-stow
+stow */
 ```
 
 Each `*-stow` folder links its files into `$HOME`, so there is one copy of
@@ -59,7 +56,8 @@ systemctl --user enable --now vicinae.service
 
 `update` is a shell alias for `topgrade`, which auto-detects everything
 (system packages, flatpak, firmware, runtimes and tool updaters). `SUPER+P`
-toggles the laptop panel through `hypr/scripts/display`.
+toggles the laptop panel through `hypr/scripts/display`. `y` opens Yazi and
+`cd`s to the directory it was left in; `ai` is an alias for `opencode --auto`.
 
 ## Portability
 
