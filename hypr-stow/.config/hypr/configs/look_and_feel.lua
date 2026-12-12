@@ -1,5 +1,3 @@
-local colors = require("hyprland/colors")
-
 hl.config({
   general = {
     gaps_in = 4,
@@ -11,9 +9,10 @@ hl.config({
     layout = "dwindle",
 
     col = {
-      active_border = colors.color4,
-      inactive_border = colors.color0,
-      nogroup_border = colors.color8,
+      -- Nord accents; the full palette lives in the ghostty/starship configs.
+      active_border = "rgb(81a1c1)",
+      inactive_border = "rgb(3b4252)",
+      nogroup_border = "rgb(4c566a)",
     },
   },
 

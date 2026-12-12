@@ -2,8 +2,8 @@
 # Toggle/enable/disable a monitor (default: built-in eDP-* panel).
 set -uo pipefail
 
-BUILTIN="${BUILTIN_PREFIX:-eDP-}"
-BUILTIN_SCALE="${BUILTIN_SCALE:-${HYPR_MONITOR_INTERNAL_SCALE:-1.5}}"
+BUILTIN="eDP-"
+BUILTIN_SCALE=1.5
 
 usage() {
   printf 'usage: %s {toggle|enable|disable} [monitor]\n' "$0" >&2
@@ -52,17 +52,17 @@ if [[ "$DESIRED" == true ]]; then
   LUA=$(jq -rn --arg m "$MONITOR" '"hl.monitor({ output = \($m | @json), disabled = true })"')
 else
   # Highest resolution, then highest refresh rate among the panel's advertised modes.
-  MODE=${DISPLAY_MODE:-$(jq -r --arg name "$MONITOR" '
+  MODE=$(jq -r --arg name "$MONITOR" '
     [ .[] | select(.name == $name) | .availableModes[] as $m
       | ($m | capture("^(?<w>[0-9]+)x(?<h>[0-9]+)@(?<r>[0-9.]+)Hz$")) as $p
       | { src: $m, area: (($p.w | tonumber) * ($p.h | tonumber)), r: ($p.r | tonumber) } ]
-    | sort_by([.area, .r]) | last | .src | sub("Hz$"; "")' <<<"$MONITORS")}
+    | sort_by([.area, .r]) | last | .src | sub("Hz$"; "")' <<<"$MONITORS")
   [[ -n "$MODE" ]] || { error "could not determine a mode for $MONITOR"; exit 1; }
 
   # HiDPI default for the built-in panel, 1:1 for anything else.
   DEFAULT_SCALE=1
   [[ "$MONITOR" == "$BUILTIN"* ]] && DEFAULT_SCALE=$BUILTIN_SCALE
-  SCALE=${DISPLAY_SCALE:-$DEFAULT_SCALE}
+  SCALE=$DEFAULT_SCALE
 
   # Placed right of every other enabled output so it never overlaps.
   LUA=$(jq -r \

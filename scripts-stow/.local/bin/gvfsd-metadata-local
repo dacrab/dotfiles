@@ -1,23 +1,18 @@
 #!/bin/sh
 # Run the locally patched gvfsd-metadata (GNOME/gvfs#885) if built, otherwise
-# fall back to the system binary. Overrides: GVFS_METADATA_PATCHED, GVFSD_METADATA.
+# fall back to the system binary.
 
-patched="${GVFS_METADATA_PATCHED:-$HOME/.local/opt/gvfs-metadata-patched/libexec/gvfsd-metadata}"
+patched="$HOME/.local/opt/gvfs-metadata-patched/libexec/gvfsd-metadata"
 if [ -x "$patched" ]; then
   exec "$patched" "$@"
 fi
 
-system="${GVFSD_METADATA:-$(command -v gvfsd-metadata 2>/dev/null)}"
-if [ -z "$system" ]; then
-  for candidate in /usr/libexec/gvfsd-metadata /usr/lib/gvfs/gvfsd-metadata /usr/lib64/gvfs/gvfsd-metadata; do
-    if [ -x "$candidate" ]; then
-      system=$candidate
-      break
-    fi
-  done
+system="$(command -v gvfsd-metadata 2>/dev/null)"
+if [ -z "$system" ] && [ -x /usr/libexec/gvfsd-metadata ]; then
+  system=/usr/libexec/gvfsd-metadata
 fi
 if [ -z "$system" ]; then
-  echo "gvfsd-metadata-local: no system daemon found; set GVFSD_METADATA" >&2
+  echo "gvfsd-metadata-local: no system daemon found" >&2
   exit 1
 fi
 exec "$system" "$@"

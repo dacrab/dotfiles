@@ -3,9 +3,9 @@
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
-version="${GVFS_VERSION:-1.60.3}"
+version="1.60.3"
 url="https://download.gnome.org/sources/gvfs/${version%.*}/gvfs-${version}.tar.xz"
-prefix="${GVFS_PREFIX:-$HOME/.local/opt/gvfs-metadata-patched}"
+prefix="$HOME/.local/opt/gvfs-metadata-patched"
 # Build outside the dotfiles tree, which is version controlled.
 src="${XDG_CACHE_HOME:-$HOME/.cache}/gvfs-metadata-fix"
 

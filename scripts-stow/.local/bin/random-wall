@@ -4,10 +4,9 @@ set -uo pipefail
 
 usage() {
   cat <<'EOF'
-Usage: random-wall [--autostart] [--keep] [<dir>]
-  no args      pick from $WALLPAPER_DIR/$WALL_SUBDIR (default nord)
-  <dir>        path, or a name under $WALLPAPER_DIR
-  --autostart  login mode: exit quietly when Hyprland is already running this
+Usage: random-wall [--keep] [<dir>]
+  no args      pick from ~/Pictures/wallpapers/nord
+  <dir>        path, or a name under ~/Pictures/wallpapers
   --keep       re-apply the wallpaper used last time instead of picking a new
                one (use after enabling a monitor)
 EOF
@@ -20,11 +19,6 @@ case "${1:-}" in
   ;;
 esac
 
-AUTO=0
-if [[ "${1:-}" == --autostart ]]; then
-  AUTO=1
-  shift
-fi
 KEEP=0
 if [[ "${1:-}" == --keep ]]; then
   KEEP=1
@@ -35,28 +29,17 @@ if (($# > 1)); then
   exit 2
 fi
 
-# Hyprland autostarts this script itself; running twice would race hyprpaper IPC.
-if [[ "$AUTO" == 1 ]] && pgrep -x Hyprland &>/dev/null; then
-  exit 0
-fi
-
-BASE="${WALLPAPER_DIR:-$HOME/Pictures/wallpapers}"
-WALL_SUBDIR="${WALL_SUBDIR:-nord}"
-WALL_EXT="${WALL_EXT:-jpg jpeg png webp}"
+BASE="$HOME/Pictures/wallpapers"
 STATE="${XDG_STATE_HOME:-$HOME/.local/state}/random-wall"
 
-wall_dir=${1:-$WALL_SUBDIR}
+wall_dir=${1:-nord}
 [[ "$wall_dir" == */* ]] || wall_dir="$BASE/$wall_dir"
 DIR=$(realpath -e -- "$wall_dir" 2>/dev/null) || {
   echo "no wallpapers dir: $wall_dir" >&2
   exit 1
 }
 
-read -ra exts <<<"$WALL_EXT"
-if ((${#exts[@]} == 0)); then
-  echo "WALL_EXT must contain at least one extension" >&2
-  exit 1
-fi
+exts=(jpg jpeg png webp)
 find_args=()
 for ext in "${exts[@]}"; do
   ((${#find_args[@]})) && find_args+=(-o)
@@ -105,56 +88,6 @@ set_hyprland() {
   return "$status"
 }
 
-# Also covers Budgie, which shares org.gnome.desktop.
-set_gsettings() {
-  local schema=$1 img=$2
-  gsettings set "$schema" picture-uri "file://$img" || return 1
-  gsettings set "$schema" picture-uri-dark "file://$img"
-}
-
-set_xfce() {
-  local screens props scr prop status=0
-  screens=$(xfconf-query -c xfce4-desktop -p /backdrop/screens -l 2>/dev/null) || return 1
-  while IFS= read -r scr; do
-    [[ -n "$scr" ]] || continue
-    if ! props=$(xfconf-query -c xfce4-desktop -p "$scr" -l 2>/dev/null); then
-      status=1
-      continue
-    fi
-    while IFS= read -r prop; do
-      [[ "$prop" == *"/last-image" ]] || continue
-      xfconf-query -c xfce4-desktop -p "$prop" -s "$1" || status=1
-    done <<<"$props"
-  done <<<"$screens"
-  xfconf-query -c xfce4-desktop -p /backdrop/single-image -s "$1" &>/dev/null || status=1
-  return "$status"
-}
-
-# sway, i3 and anything else that leaves the wallpaper to swaybg.
-set_swaybg() {
-  command -v swaybg >/dev/null 2>&1 || return 1
-  pkill -x swaybg &>/dev/null || true
-  sleep 0.2
-  nohup swaybg -m fill -i "$1" &>/dev/null &
-}
-
-# Pick the backend from the desktop's identity; only recent to the process
-# table for what is still ambiguous (bare wlroots sessions export little).
-detect_desktop() {
-  case "${XDG_CURRENT_DESKTOP:-}" in
-  *Hyprland*) echo hyprland ;;
-  *GNOME* | *Cinnamon* | *Budgie*) echo gnome ;;
-  *XFCE*) echo xfce ;;
-  *sway* | *i3* | *wlroots*) echo sway ;;
-  *)
-    pgrep -x Hyprland &>/dev/null && echo hyprland
-    pgrep -x gnome-shell &>/dev/null && echo gnome
-    pgrep -x xfce4-session &>/dev/null && echo xfce
-    pgrep -x sway &>/dev/null && echo sway
-    ;;
-  esac
-}
-
 write_state() {
   local tmp
   if ! mkdir -p "$STATE"; then
@@ -173,15 +106,6 @@ write_state() {
   return 1
 }
 
-case "$(detect_desktop)" in
-hyprland) set_hyprland "$PICK" || exit 1 ;;
-gnome) set_gsettings org.gnome.desktop.background "$PICK" || exit 1 ;;
-xfce) set_xfce "$PICK" || exit 1 ;;
-sway) set_swaybg "$PICK" || exit 1 ;;
-*)
-  echo "unsupported desktop: ${XDG_CURRENT_DESKTOP:-none}" >&2
-  exit 1
-  ;;
-esac
+set_hyprland "$PICK" || exit 1
 
 write_state || exit 1

@@ -1,8 +1,8 @@
 local mainMod = "SUPER"
-local terminal = os.getenv("HYPR_TERMINAL") or "ghostty"
-local filemanager = os.getenv("HYPR_FILEMANAGER") or "nautilus"
-local launcher = os.getenv("HYPR_LAUNCHER") or "vicinae"
-local screenshot = os.getenv("HYPR_SCREENSHOT") or "hyprshot -m region --clipboard-only"
+local terminal = "ghostty"
+local filemanager = "nautilus"
+local launcher = "vicinae"
+local screenshot = "hyprshot -m region --clipboard-only"
 
 -- Launch
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))

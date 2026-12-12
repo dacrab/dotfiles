@@ -6,29 +6,19 @@ require("configs/keybindings")
 require("configs/look_and_feel")
 require("configs/window_rules")
 
--- Monitors: hardware-specific values are env-overridable.
-local main_output = os.getenv("HYPR_MONITOR_MAIN") or "HDMI-A-1"
-local main_mode = os.getenv("HYPR_MONITOR_MAIN_MODE") or "1920x1080@74.97"
-local main_scale = tonumber(os.getenv("HYPR_MONITOR_MAIN_SCALE")) or 1
-local internal_output = os.getenv("HYPR_MONITOR_INTERNAL") or "eDP-1"
-local internal_mode = os.getenv("HYPR_MONITOR_INTERNAL_MODE") or "1920x1080@60"
-local internal_pos = os.getenv("HYPR_MONITOR_INTERNAL_POSITION") or "1920x0"
-local internal_scale = tonumber(os.getenv("HYPR_MONITOR_INTERNAL_SCALE")) or 1.5
-
--- Primary output at the origin.
+-- Monitors. The laptop panel is disabled by default; toggle with SUPER+P.
 hl.monitor({
-  output = main_output,
-  mode = main_mode,
+  output = "HDMI-A-1",
+  mode = "1920x1080@74.97",
   position = "0x0",
-  scale = main_scale,
+  scale = 1,
 })
 
--- Laptop panel: disabled by default, toggle with SUPER+P.
 hl.monitor({
-  output = internal_output,
-  mode = internal_mode,
-  position = internal_pos,
-  scale = internal_scale,
+  output = "eDP-1",
+  mode = "1920x1080@60",
+  position = "1920x0",
+  scale = 1.5,
   disabled = true,
 })
 
