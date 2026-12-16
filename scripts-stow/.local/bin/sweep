@@ -107,7 +107,7 @@ as_root() {
 
 clean_pkg_caches() {
   section "package manager caches"
-  as_root dnf clean all -q
+  has dnf && as_root dnf clean all -q
 }
 
 clean_logs() {
@@ -118,7 +118,7 @@ clean_logs() {
 }
 
 clean_trash() {
-  run trash-empty -f "$TRASH_DAYS"
+  has trash-empty && run trash-empty -f "$TRASH_DAYS"
 }
 
 # Caches are regenerable by definition, so wipe the whole XDG cache directory

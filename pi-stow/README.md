@@ -3,6 +3,6 @@
 Tracks `settings.json` only: model defaults, packages, theme, thinking budgets
 and compaction.
 
-Runtime state (sessions, model catalogs, installed packages) and credentials
-stay outside the repo under `~/.pi/agent/`; Pi recreates generated files as
-needed. `auth.json` is untracked — keep it there with mode `600`.
+Runtime state (sessions, model catalogs, installed package files) and
+credentials stay outside the repo under `~/.pi/agent/`; Pi recreates generated
+files as needed. `auth.json` is untracked — keep it there with mode `600`.

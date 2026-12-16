@@ -32,6 +32,8 @@ fi
 BASE="$HOME/Pictures/wallpapers"
 STATE="${XDG_STATE_HOME:-$HOME/.local/state}/random-wall"
 
+command -v jq >/dev/null 2>&1 || { echo "random-wall: jq is required" >&2; exit 1; }
+
 wall_dir=${1:-nord}
 [[ "$wall_dir" == */* ]] || wall_dir="$BASE/$wall_dir"
 DIR=$(realpath -e -- "$wall_dir" 2>/dev/null) || {

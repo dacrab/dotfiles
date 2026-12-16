@@ -78,6 +78,8 @@ hyprctl eval "$LUA" || { error "hyprctl eval failed"; exit 1; }
 
 # A newly enabled output starts blank; restore the current wallpaper.
 if [[ "$DESIRED" == false ]] && command -v random-wall >/dev/null 2>&1; then
-  random-wall --keep >/dev/null 2>&1 ||
+  random-wall --keep >/dev/null 2>&1 || {
     error "monitor enabled, but re-applying the wallpaper failed"
+    exit 1
+  }
 fi

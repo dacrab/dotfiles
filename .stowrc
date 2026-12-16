@@ -1,2 +1,9 @@
 --target=~
+--no-folding
 --ignore=\.bak\.[0-9]+$
+# Machine-generated files (mirrors .gitignore); stow does not read .gitignore.
+--ignore=\.wants(/|$)
+--ignore=(^|/)node_modules(/|$)
+--ignore=(^|/)bun\.lock$
+--ignore=(^|/)package(-lock)?\.json$
+--ignore=(^|/)auth\.json(\..*)?$

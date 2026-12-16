@@ -8,8 +8,13 @@ if [ -x "$patched" ]; then
 fi
 
 system="$(command -v gvfsd-metadata 2>/dev/null)"
-if [ -z "$system" ] && [ -x /usr/libexec/gvfsd-metadata ]; then
-  system=/usr/libexec/gvfsd-metadata
+if [ -z "$system" ]; then
+  for candidate in /usr/libexec/gvfsd-metadata /usr/lib/gvfsd-metadata /usr/lib64/gvfsd-metadata; do
+    if [ -x "$candidate" ]; then
+      system=$candidate
+      break
+    fi
+  done
 fi
 if [ -z "$system" ]; then
   echo "gvfsd-metadata-local: no system daemon found" >&2

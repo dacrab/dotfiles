@@ -10,5 +10,6 @@ if has xfce-polkit && ! pgrep -x xfce-polkit >/dev/null; then
 fi
 
 # Portals are D-Bus-activated on first use; nothing to start manually.
-has dbus-update-activation-environment &&
-  dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
+if has dbus-update-activation-environment; then
+  dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP || true
+fi
