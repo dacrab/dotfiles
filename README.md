@@ -8,9 +8,10 @@ My Linux desktop, managed with [Stow](https://www.gnu.org/software/stow/).
 | `ashell-stow` | Desktop bar, notifications and power menu |
 | `vicinae-stow` | App launcher |
 | `ghostty-stow` | Terminal |
-| `gtk-stow` | GTK theme, cursor, fonts |
+| `foot-stow` | Foot terminal (same Nord theme as Ghostty) |
+| `gtk-stow` | GTK/Qt theme, cursor, fonts, nwg-look settings |
 | `fontconfig-stow` | Fontconfig overrides (hinting and antialiasing) |
-| `mimeapps-stow` | Default applications |
+| `mimeapps-stow` | Default applications and terminal preference |
 | `git-stow` | Git settings |
 | `gh-stow` | GitHub CLI settings |
 | `fastfetch-stow` | System info shown when a terminal opens |
@@ -19,6 +20,8 @@ My Linux desktop, managed with [Stow](https://www.gnu.org/software/stow/).
 | `yazi-stow` | Terminal file manager |
 | `opencode-stow` | opencode (AI coding agent) config |
 | `pi-stow` | Pi (oh-my-pi) config; credentials and runtime state stay outside the repo |
+| `rpm-stow` | RPM build macros |
+| `applications-stow` | Hand-written desktop entries (Horizon launchers) |
 | `topgrade-stow` | One-command system updater |
 | `scripts-stow` | Helper scripts and local gvfs metadata fix (see below) |
 | `mybash` | Shell setup + prompt |
