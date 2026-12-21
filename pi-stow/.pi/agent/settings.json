@@ -1,9 +1,17 @@
 {
   "theme": "dark/dark",
-  "defaultProvider": "opencode",
-  "defaultModel": "space-bunny-free",
+  "defaultProvider": "free-pi",
+  "defaultModel": "particle",
   "enabledModels": [
-    "opencode/space-bunny-free"
+    "free-pi/particle",
+    "free-pi/deepseek-v4.1-flash",
+    "free-pi/glm-5.3-flash",
+    "free-pi/gpt-oss-20b",
+    "free-pi/hy4-flash",
+    "free-pi/ling-3.0-flash",
+    "free-pi/ling-3.1-flash",
+    "free-pi/qwen3.7-flash",
+    "free-pi/solar-mini-4"
   ],
   "packages": [
     "npm:pi-mcp-adapter",

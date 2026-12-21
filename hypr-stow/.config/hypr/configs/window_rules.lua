@@ -40,15 +40,35 @@ hl.window_rule({
   center = true,
 })
 
--- Effects: ashell needs no rule here (it publishes its own blur region via
--- ext-background-effect-v1, which Hyprland honours over any layerrule).
+-- Noctalia animates its own surfaces; Hyprland's layer fade would double it.
 hl.layer_rule({
-  name = "vicinae-blur",
+  name = "noctalia-no-anim",
   match = {
-    namespace = "vicinae",
+    namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
   },
+  no_anim = true,
+})
+
+-- Blur for Noctalia's bar, panels and toasts (one pass, as configured globally).
+hl.layer_rule({
+  name = "noctalia-blur",
+  match = {
+    namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
+  },
+  ignore_alpha = 0.5,
   blur = true,
-  ignore_alpha = 0,
+  blur_popups = true,
+})
+
+-- Noctalia Settings window: floating, phone-ish aspect ratio.
+hl.window_rule({
+  name = "noctalia-settings",
+  match = {
+    class = "dev.noctalia.Noctalia",
+  },
+  float = true,
+  size = "monitor_w*0.5625 monitor_h*0.85",
+  center = true,
 })
 
 hl.window_rule({

@@ -23,7 +23,7 @@ hl.monitor({
 })
 
 -- Autostart. Each entry is skipped when the program is missing, so this
--- config still starts on a machine without vicinae/ashell/hyprpaper.
+-- config still starts on a machine without noctalia/hyprpaper.
 local function autostart(program, args)
   hl.exec_cmd(
     "command -v " .. program .. " >/dev/null && exec " .. program .. (args and (" " .. args) or "")
@@ -34,8 +34,6 @@ hl.on("hyprland.start", function()
   hl.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/session-init")
   autostart("hyprpaper")
   autostart(os.getenv("HOME") .. "/.local/bin/random-wall")
-  -- vicinae is started by vicinae.service (systemd user unit), not here:
-  -- launching it twice registered a duplicate tray icon.
-  -- user-local build: ~/.local/bin is not on Hyprland's PATH
-  autostart(os.getenv("HOME") .. "/.local/bin/ashell")
+  -- user-local install: ~/.local/bin is not on Hyprland's PATH
+  autostart(os.getenv("HOME") .. "/.local/bin/noctalia", "--daemon")
 end)

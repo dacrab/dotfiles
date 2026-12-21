@@ -1,13 +1,13 @@
 local mainMod = "SUPER"
 local terminal = "ghostty"
 local filemanager = "nautilus"
-local launcher = "vicinae"
+local noctalia = os.getenv("HOME") .. "/.local/bin/noctalia"
 local screenshot = "hyprshot -m region --clipboard-only"
 
 -- Launch
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(filemanager))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(launcher .. " toggle"))
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(noctalia .. " msg panel-toggle launcher"))
 
 -- Window management
 hl.bind(mainMod .. " + C", hl.dsp.window.close())

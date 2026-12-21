@@ -69,8 +69,8 @@ hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 3, bezier = "s
 -- Border must not lag behind fadeSwitch.
 hl.animation({ leaf = "border", enabled = true, speed = 2, bezier = "soft" })
 
--- Fade only: ashell animates its own content.
+-- Fade only: noctalia animates its own content.
 hl.animation({ leaf = "layers", enabled = true, speed = 2, bezier = "soft", style = "fade" })
 
--- Unset, it inherits 3ds and ashell surfaces settle twice.
+-- Unset, it inherits 3ds and noctalia surfaces settle twice.
 hl.animation({ leaf = "fadeLayers", enabled = true, speed = 1, bezier = "linear" })

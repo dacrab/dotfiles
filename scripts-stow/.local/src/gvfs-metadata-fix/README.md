@@ -54,7 +54,7 @@ systemctl --user restart gvfs-metadata.service
 ## Rebuild
 
 ```sh
-./build.sh            # downloads and builds gvfs 1.60.3 under ~/.cache, then reinstalls
+./build.sh            # downloads and builds gvfs 1.62.0 under ~/.cache, then reinstalls
 ```
 
 The wrapper finds the system daemon on PATH or in the usual

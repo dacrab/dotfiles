@@ -5,11 +5,8 @@ My Linux desktop, managed with [Stow](https://www.gnu.org/software/stow/).
 | Package | What it is |
 | ------- | ---------- |
 | `hypr-stow` | Hyprland window manager |
-| `ashell-stow` | Desktop bar, notifications and power menu |
-| `vicinae-stow` | App launcher |
 | `ghostty-stow` | Terminal |
-| `foot-stow` | Foot terminal (same Nord theme as Ghostty) |
-| `gtk-stow` | GTK/Qt theme, cursor, fonts, nwg-look settings |
+| `gtk-stow` | GTK theme, cursor and fonts |
 | `fontconfig-stow` | Fontconfig overrides (hinting and antialiasing) |
 | `mimeapps-stow` | Default applications and terminal preference |
 | `git-stow` | Git settings |
@@ -47,18 +44,12 @@ enablement links stays in `$HOME` instead of landing in the repo.
 Wallpapers are not tracked: they are large binaries and live outside the
 repo, in `~/Pictures/wallpapers`.
 
-Vicinae ships a user service. Enable it once instead of tracking a symlink:
-
-```bash
-systemctl --user enable --now vicinae.service
-```
-
 ## Helper scripts
 
 | Script | What it does |
 | ------ | ------------ |
 | `sweep` | Frees disk space: caches, logs, old trash; optional project build output. `sweep --dry-run` previews |
-| `random-wall` | Sets a random wallpaper (Hyprland) |
+| `random-wall` | Sets a random wallpaper (Hyprland, GNOME, XFCE, sway) |
 | `gvfsd-metadata-local` | Runs the patched gvfs metadata daemon if built, else the system one (see `scripts-stow/.local/src/gvfs-metadata-fix/README.md`) |
 
 `update` is a shell alias for `topgrade`, which auto-detects everything
@@ -74,10 +65,9 @@ conventional env vars that tools themselves define are respected:
 `EDITOR`/`VISUAL`, `BUN_INSTALL`, `GOTOOLCHAIN`, `LIBVIRT_DEFAULT_URI`,
 `TMPDIR`, and the `XDG_*_HOME` family.
 
-TOML/JSON configs (ashell, topgrade, gtk, ghostty, zed, yazi, fastfetch, pi,
-vicinae, mimeapps) have no env expansion and are personal by design. On a new
-machine set ashell's `outputs` to your monitor (or remove the key for all
-outputs) and topgrade's `git.repos` to your dev tree.
+TOML/JSON configs (topgrade, gtk, ghostty, zed, yazi, fastfetch, pi,
+mimeapps) have no env expansion and are personal by design. On a new
+machine set topgrade's `git.repos` to your dev tree.
 
 ## License
 

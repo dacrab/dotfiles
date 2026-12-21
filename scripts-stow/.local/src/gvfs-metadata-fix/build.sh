@@ -3,7 +3,7 @@
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
-version="1.60.3"
+version="1.62.0"
 url="https://download.gnome.org/sources/gvfs/${version%.*}/gvfs-${version}.tar.xz"
 prefix="$HOME/.local/opt/gvfs-metadata-patched"
 # Build outside the dotfiles tree, which is version controlled.

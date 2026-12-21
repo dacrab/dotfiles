@@ -13,7 +13,7 @@ Usage: sweep [-n|--dry-run] [-h|--help]
 
 Purges trash older than 7 days, vacuums the journal to 3 days, deletes
 coredumps older than 7 days, clears package/language caches, wipes the
-XDG cache, and removes unused flatpak runtimes.
+XDG cache (except $TMPDIR), and removes unused flatpak runtimes.
 EOF
 }
 
@@ -124,9 +124,11 @@ clean_trash() {
 # Caches are regenerable by definition, so wipe the whole XDG cache directory
 # instead of keeping a list of application-specific subdirectories.
 clean_user_cache() {
-  local entry
+  local entry tmp="${TMPDIR%/}"
   section "user cache"
   for entry in "$CACHE"/* "$CACHE"/.[!.]* "$CACHE"/..?*; do
+    # TMPDIR may live under the cache; keep active temp files intact.
+    [[ -n "$tmp" ]] && [[ "$tmp/" == "${entry%/}/"* ]] && continue
     clean "$entry"
   done
 }
