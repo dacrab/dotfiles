@@ -8,6 +8,7 @@ local screenshot = "hyprshot -m region --clipboard-only"
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(filemanager))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(noctalia .. " msg panel-toggle launcher"))
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd(noctalia .. " msg panel-toggle clipboard"))
 
 -- Window management
 hl.bind(mainMod .. " + C", hl.dsp.window.close())
