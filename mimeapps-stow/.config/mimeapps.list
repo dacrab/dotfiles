@@ -71,3 +71,4 @@ x-scheme-handler/mailto=brave-origin.desktop
 video/mp4=org.videolan.VLC.desktop
 x-scheme-handler/zcode=zcode.desktop
 x-scheme-handler/deepai-code=org.deepai.code.desktop
+x-scheme-handler/capy=ai.capy.desktop.url-handler.desktop

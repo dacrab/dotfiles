@@ -5,6 +5,13 @@ window-theme = dark
 window-save-state = always
 maximize
 
+# One process for every window. The systemd unit already starts Ghostty with
+# --gtk-single-instance=true, but `detect` (the default) turns single-instance
+# off whenever TERM_PROGRAM is set, so `ghostty` launched from inside Ghostty
+# would spawn a second process. Pin it on; use `ghostty -e cmd` for one-off
+# commands, which forces a separate, respected-args instance.
+gtk-single-instance = true
+
 # Close immediately, no "Close Window?" prompt. This also governs the
 # close_surface/close_tab/close_window actions, so SUPER+C is unaffected.
 confirm-close-surface = false

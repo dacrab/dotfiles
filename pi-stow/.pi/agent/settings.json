@@ -1,23 +1,17 @@
 {
   "theme": "dark/dark",
-  "defaultProvider": "free-pi",
-  "defaultModel": "particle",
+  "defaultProvider": "tokenrouter",
+  "defaultModel": "deepseek/deepseek-v4.1-flash-1214-free",
   "enabledModels": [
-    "free-pi/particle",
     "free-pi/deepseek-v4.1-flash",
-    "free-pi/glm-5.3-flash",
-    "free-pi/gpt-oss-20b",
-    "free-pi/hy4-flash",
-    "free-pi/ling-3.0-flash",
-    "free-pi/ling-3.1-flash",
-    "free-pi/qwen3.7-flash",
-    "free-pi/solar-mini-4"
+    "tokenrouter/deepseek/deepseek-v4.1-flash-1214-free"
   ],
   "packages": [
     "npm:pi-mcp-adapter",
     "npm:pi-lens",
     "npm:pi-web-access",
-    "npm:pi-subagents"
+    "npm:pi-subagents",
+    "npm:pi-opencode-cli-bridge"
   ],
   "thinkingBudgets": {
     "minimal": 1024,
@@ -33,5 +27,15 @@
   "extensions": [
     "-builtin:mcp"
   ],
-  "hideThinkingBlock": true
+  "hideThinkingBlock": true,
+  "lastChangelogVersion": "1.12.0",
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-mcp-adapter\",\"scope\":\"user\"}": "7.0.1",
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.9.0",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.49.0",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.91.0"
+  },
+  "defaultTools": [
+    "+codemode"
+  ]
 }
