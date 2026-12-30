@@ -3,7 +3,6 @@
   "defaultProvider": "tokenrouter",
   "defaultModel": "deepseek/deepseek-v4.1-flash-1214-free",
   "enabledModels": [
-    "free-pi/particle",
     "tokenrouter/deepseek/deepseek-v4.1-flash-1214-free"
   ],
   "packages": [
